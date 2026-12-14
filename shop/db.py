@@ -12,3 +12,10 @@ def find_product(product_id: int):
         return conn.execute(
             "SELECT id, name, price FROM products WHERE id = ?", (product_id,)
         ).fetchone()
+
+
+def search_products(term: str):
+    """Products whose name contains the search term."""
+    with closing(sqlite3.connect(DB_PATH)) as conn:
+        query = f"SELECT id, name, price FROM products WHERE name LIKE '%{term}%'"
+        return conn.execute(query).fetchall()
